@@ -1,7 +1,9 @@
 # Stage 1: Build the component library
-FROM node:22-bookworm-slim AS library-build
+FROM node:24-bookworm-slim AS library-build
 
 WORKDIR /library
+
+ENV HUSKY=0
 
 COPY package.json package-lock.json ./
 
@@ -14,7 +16,7 @@ RUN npm pack --pack-destination /tmp
 
 
 # Stage 2: Build the Create React App
-FROM node:22-alpine AS app-build
+FROM node:24-alpine AS app-build
 
 WORKDIR /app
 
@@ -30,12 +32,12 @@ RUN npm run build
 # Stage 3: Host the production application
 FROM nginx:alpine
 
-WORKDIR /tabios_christopher_ui_garden
+WORKDIR /tabios_christopher_ui_garden_build_checks
 
 COPY --from=app-build /app/build/ ./
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 8083
+EXPOSE 8018
 
 CMD ["nginx", "-g", "daemon off;"]

@@ -1,174 +1,149 @@
-# Coding Assignment 12 - React Component Library
+# Coding Assignment 13 - UI Garden Build Checks
 
-**Author:** Christopher Tabios
+## Author
 
-## Project Overview
+Christopher Tabios
 
-This project is a reusable React component library built using TypeScript, Styled Components, and Storybook. The components are tested using Vitest and bundled using Rollup.
+## Description
 
-A Create React App application is included to demonstrate the component library in a production environment.
+This project extends Coding Assignment 12 by implementing
+automated build checks using Prettier, ESLint, Husky,
+Vitest, and GitHub Actions.
 
-The application is built and hosted using a multi-stage Docker build and Nginx.
-
-## Technologies Used
-
-- React
-- TypeScript
-- Styled Components
-- Storybook
-- Vitest
-- Rollup
-- Create React App
-- Docker
-- Nginx
+The React component library is packaged and consumed by a
+Create React App application. The production application
+is hosted using Docker and Nginx.
 
 ## Prerequisites
 
-To run the application using Docker:
-
+- Node.js 24
+- npm
+- Git
 - Docker Desktop
 
-For local development:
+## Installation
 
-- Node.js 22
-- npm
+Install the project dependencies:
 
-## Running the Application Using Docker
-
-Make sure Docker Desktop is running.
-
-Open a terminal in the root directory of the project.
-
-### 1. Build the Docker image
-
-```
-docker build -t tabios_christopher_ui_garden .
-```
-
-### 2. Run the Docker container
-
-```
-docker run -d --name tabios_christopher_coding_assignment12 -p 8083:8083 tabios_christopher_ui_garden
-```
-
-### 3. Access the application
-
-Open the following URL in your web browser:
-
-http://localhost:8083
-
-The production application files are hosted inside the following container working directory:
-
-```
-/tabios_christopher_ui_garden
-```
-
-### 4. Stop the container
-
-```
-docker stop tabios_christopher_coding_assignment12
-```
-
-### 5. Remove the container
-
-```
-docker rm tabios_christopher_coding_assignment12
-```
-
-## Local Development
-
-Install the component library dependencies from the root directory:
-
-```
+```bash
 npm ci
 ```
 
-### Run Storybook
-
-```
-npm run storybook
-```
-
-Storybook is available at:
-
-http://localhost:6006
-
-Storybook demonstrates the components and their different states, including disabled states where applicable.
-
-### Run Automated Tests
-
 Install the Playwright Chromium browser:
 
-```
+```bash
 npx playwright install chromium
 ```
 
-Run the tests:
+## Running the Application with Docker
 
+Make sure Docker Desktop is running.
+
+Build the Docker image:
+
+```bash
+docker build -t tabios_christopher_coding_assignment13 .
 ```
+
+Run the Docker container:
+
+```bash
+docker run -d --name tabios_christopher_coding_assignment13 -p 8018:8018 tabios_christopher_coding_assignment13
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:8018
+
+Container name:
+
+`tabios_christopher_coding_assignment13`
+
+Container working directory:
+
+`/tabios_christopher_ui_garden_build_checks`
+
+## Automated Build Checks
+
+### Prettier
+
+Checks that the source code follows consistent formatting.
+
+```bash
+npm run format:check
+```
+
+Automatically formats the source code:
+
+```bash
+npm run format
+```
+
+### ESLint
+
+Checks the source code for errors and coding issues.
+
+```bash
+npm run lint
+```
+
+### Vitest
+
+Runs automated component tests.
+
+```bash
 npm test
 ```
 
-### Run TypeScript Type Checking
+### Combined Checks
 
-```
-npm run typecheck
-```
+Runs Prettier, ESLint, and Vitest together.
 
-### Build the Component Library
-
-```
-npm run build
+```bash
+npm run check
 ```
 
-This command generates the TypeScript declarations and bundles the component library using Rollup.
+## Husky Pre-Commit Hooks
 
-The generated files are located in the `dist` directory.
+Husky automatically runs the combined checks before
+each Git commit.
 
-### Package the Component Library
+If formatting, linting, or testing fails, the commit
+is rejected until the issues are resolved.
 
-```
-npm pack
-```
+## GitHub Actions
 
-This generates an installable npm package.
+GitHub Actions runs automated checks when code is pushed
+to the repository or a pull request is submitted.
 
-## Docker Build Process
+The workflow performs the following checks:
 
-The Dockerfile uses three stages:
+1. Installs project dependencies.
+2. Installs Playwright Chromium.
+3. Checks formatting using Prettier.
+4. Checks code quality using ESLint.
+5. Runs automated tests using Vitest.
+6. Builds the React component library.
 
-1. **Library Build:** Installs dependencies, compiles TypeScript, bundles the component library, and generates an npm package.
-2. **Application Build:** Installs the newly generated component library and creates an optimized production build of the React application.
-3. **Production Hosting:** Uses Nginx to serve the production application on port 8083.
+Failed checks are reported in the GitHub Actions tab,
+even if local pre-commit hooks are bypassed.
 
-This process allows the entire application to be built directly from the source code without manually generating the component library package.
+## Running Storybook
 
-## Project Structure
-
-```
-react-component-library/
-├── .storybook/
-├── src/
-│   └── components/
-├── component-library-cra-test/
-│   ├── public/
-│   ├── src/
-│   └── package.json
-├── .dockerignore
-├── .gitignore
-├── Dockerfile
-├── nginx.conf
-├── package.json
-├── package-lock.json
-├── rollup.config.mjs
-├── tsconfig.json
-├── tsconfig.rollup.json
-├── vitest.config.ts
-└── README.md
+```bash
+npm run storybook
 ```
 
-## Testing
+Open http://localhost:6006 to view the component library.
 
-The component library includes automated component tests and Storybook tests to validate rendering, component states, and user interactions.
+## Stopping the Docker Container
 
-The component library and production application have been successfully built and tested using Docker.
+```bash
+docker stop tabios_christopher_coding_assignment13
+```
+
+## Removing the Docker Container
+
+```bash
+docker rm tabios_christopher_coding_assignment13
+```
