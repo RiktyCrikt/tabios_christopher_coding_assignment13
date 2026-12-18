@@ -20,3 +20,7 @@
 
 # Log files
 **/*.log
+
+# CI and Git hooks
+.github
+.husky
