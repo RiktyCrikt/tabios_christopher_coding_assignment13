@@ -1,8 +1,8 @@
-import styled from "styled-components";
-import type { LabelProps } from "./Label.types";
+import styled from 'styled-components';
+import type { LabelProps } from './Label.types';
 
 const StyledLabel = styled.label<{
-  $size: "small" | "medium" | "large";
+  $size: 'small' | 'medium' | 'large';
   $disabled: boolean;
 }>`
   display: inline-flex;
@@ -12,14 +12,13 @@ const StyledLabel = styled.label<{
   border-radius: 4px;
   font-weight: 600;
 
-  font-size: ${({ $size }) =>
-    $size === "small" ? "12px" : $size === "large" ? "18px" : "14px"};
+  font-size: ${({ $size }) => ($size === 'small' ? '12px' : $size === 'large' ? '18px' : '14px')};
 
-  background: ${({ $disabled }) => ($disabled ? "#e5e7eb" : "transparent")};
+  background: ${({ $disabled }) => ($disabled ? '#e5e7eb' : 'transparent')};
 
-  color: ${({ $disabled }) => ($disabled ? "#6b7280" : "#111827")};
+  color: ${({ $disabled }) => ($disabled ? '#6b7280' : '#111827')};
 
-  cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "default")};
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'default')};
 `;
 
 const RequiredIndicator = styled.span`
@@ -28,7 +27,7 @@ const RequiredIndicator = styled.span`
 
 const Label = ({
   text,
-  size = "medium",
+  size = 'medium',
   required = false,
   disabled = false,
   htmlFor,

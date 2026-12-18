@@ -20,7 +20,13 @@
     "build": "tsc && rollup -c",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "check": "npm run format:check && npm run lint && npm test",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",
@@ -28,6 +34,7 @@
   "type": "module",
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
+    "@eslint/js": "^9.39.5",
     "@rollup/plugin-commonjs": "^29.1.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.1",
@@ -43,7 +50,13 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
     "playwright": "latest",
+    "prettier": "3.10.3",
     "react": "^19.3.1",
     "rollup": "^4.70.2",
     "rollup-plugin-dts": "^6.5.1",
@@ -51,6 +64,7 @@
     "styled-components": "^6.7.0",
     "tslib": "^2.9.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.76.0",
     "vitest": "latest"
   },
   "peerDependencies": {

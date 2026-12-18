@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import RadioButton from "./RadioButton";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import RadioButton from './RadioButton';
 
 const meta: Meta<typeof RadioButton> = {
-  title: "Components/RadioButton",
+  title: 'Components/RadioButton',
   component: RadioButton,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
-    label: { control: "text" },
-    name: { control: "text" },
-    value: { control: "text" },
-    defaultChecked: { control: "boolean" },
-    disabled: { control: "boolean" },
+    label: { control: 'text' },
+    name: { control: 'text' },
+    value: { control: 'text' },
+    defaultChecked: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
 };
 
@@ -20,16 +20,16 @@ type Story = StoryObj<typeof RadioButton>;
 
 export const Default: Story = {
   args: {
-    label: "Option 1",
-    name: "default-option",
-    value: "option1",
+    label: 'Option 1',
+    name: 'default-option',
+    value: 'option1',
   },
 };
 
 export const Selected: Story = {
   args: {
     ...Default.args,
-    name: "selected-option",
+    name: 'selected-option',
     defaultChecked: true,
   },
 };
@@ -37,7 +37,7 @@ export const Selected: Story = {
 export const Disabled: Story = {
   args: {
     ...Default.args,
-    name: "disabled-option",
+    name: 'disabled-option',
     disabled: true,
   },
 };
@@ -45,7 +45,7 @@ export const Disabled: Story = {
 export const DisabledSelected: Story = {
   args: {
     ...Default.args,
-    name: "disabled-selected-option",
+    name: 'disabled-selected-option',
     defaultChecked: true,
     disabled: true,
   },

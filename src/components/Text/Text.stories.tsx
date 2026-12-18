@@ -1,35 +1,35 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import Text from "./Text";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import Text from './Text';
 
 const meta: Meta<typeof Text> = {
-  title: "Components/Text",
+  title: 'Components/Text',
   component: Text,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     children: {
-      control: "text",
+      control: 'text',
     },
     as: {
-      control: "select",
-      options: ["p", "span", "h1", "h2", "h3", "h4", "h5", "h6"],
+      control: 'select',
+      options: ['p', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
     },
     size: {
-      control: "select",
-      options: ["small", "medium", "large", "extra-large"],
+      control: 'select',
+      options: ['small', 'medium', 'large', 'extra-large'],
     },
     weight: {
-      control: "select",
-      options: ["normal", "medium", "semibold", "bold"],
+      control: 'select',
+      options: ['normal', 'medium', 'semibold', 'bold'],
     },
     align: {
-      control: "select",
-      options: ["left", "center", "right", "justify"],
+      control: 'select',
+      options: ['left', 'center', 'right', 'justify'],
     },
     color: {
-      control: "color",
+      control: 'color',
     },
     disabled: {
-      control: "boolean",
+      control: 'boolean',
     },
   },
 };
@@ -40,20 +40,20 @@ type Story = StoryObj<typeof Text>;
 
 export const Default: Story = {
   args: {
-    children: "This is the default text component.",
+    children: 'This is the default text component.',
   },
 };
 
 export const Disabled: Story = {
   args: {
-    children: "This text is currently disabled.",
+    children: 'This text is currently disabled.',
     disabled: true,
   },
 };
 
 export const Sizes: Story = {
   args: {
-    children: "Text size",
+    children: 'Text size',
   },
   render: (args) => (
     <div>
@@ -75,7 +75,7 @@ export const Sizes: Story = {
 
 export const Weights: Story = {
   args: {
-    children: "Text weight",
+    children: 'Text weight',
   },
   render: (args) => (
     <div>
@@ -97,10 +97,10 @@ export const Weights: Story = {
 
 export const Alignment: Story = {
   args: {
-    children: "Text alignment",
+    children: 'Text alignment',
   },
   render: (args) => (
-    <div style={{ width: "400px", maxWidth: "100%" }}>
+    <div style={{ width: '400px', maxWidth: '100%' }}>
       <Text {...args} align="left">
         Left aligned text
       </Text>
@@ -111,9 +111,8 @@ export const Alignment: Story = {
         Right aligned text
       </Text>
       <Text {...args} align="justify">
-        This is an example of justified text. The spacing between words adjusts
-        so that the text aligns with both the left and right edges of its
-        container.
+        This is an example of justified text. The spacing between words adjusts so that the text
+        aligns with both the left and right edges of its container.
       </Text>
     </div>
   ),
@@ -121,14 +120,14 @@ export const Alignment: Story = {
 
 export const CustomColor: Story = {
   args: {
-    children: "This text has a custom color.",
-    color: "#2563eb",
+    children: 'This text has a custom color.',
+    color: '#2563eb',
   },
 };
 
 export const Headings: Story = {
   args: {
-    children: "Heading",
+    children: 'Heading',
   },
   render: (args) => (
     <div>
@@ -147,10 +146,10 @@ export const Headings: Story = {
 
 export const InlineText: Story = {
   args: {
-    children: "highlighted text",
-    as: "span",
-    color: "#2563eb",
-    weight: "bold",
+    children: 'highlighted text',
+    as: 'span',
+    color: '#2563eb',
+    weight: 'bold',
   },
   render: (args) => (
     <p>
@@ -161,13 +160,12 @@ export const InlineText: Story = {
 
 export const DisabledWithLink: Story = {
   args: {
-    children: "Disabled content",
+    children: 'Disabled content',
     disabled: true,
   },
   render: (args) => (
     <Text {...args}>
-      This is a disabled paragraph with a <a href="https://example.com">link</a>
-      .
+      This is a disabled paragraph with a <a href="https://example.com">link</a>.
     </Text>
   ),
 };

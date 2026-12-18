@@ -20,12 +20,5 @@
     "outDir": "./dist"
   },
   "include": ["src"],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "types",
-    "src/stories",
-    "**/*.stories.tsx",
-    ".storybook"
-  ]
+  "exclude": ["node_modules", "dist", "types", "src/stories", "**/*.stories.tsx", ".storybook"]
 }

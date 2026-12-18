@@ -1,15 +1,15 @@
-import styled from "styled-components";
-import type { TableProps } from "./Table.types";
+import styled from 'styled-components';
+import type { TableProps } from './Table.types';
 
 const StyledTable = styled.table<{ $disabled: boolean }>`
   width: 100%;
   border-collapse: collapse;
 
-  background-color: ${({ $disabled }) => ($disabled ? "#e5e7eb" : "#ffffff")};
+  background-color: ${({ $disabled }) => ($disabled ? '#e5e7eb' : '#ffffff')};
 
-  color: ${({ $disabled }) => ($disabled ? "#6b7280" : "#111827")};
+  color: ${({ $disabled }) => ($disabled ? '#6b7280' : '#111827')};
 
-  cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "inherit")};
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'inherit')};
 
   th,
   td {
@@ -20,20 +20,13 @@ const StyledTable = styled.table<{ $disabled: boolean }>`
 
   thead,
   tfoot {
-    background-color: ${({ $disabled }) => ($disabled ? "#d1d5db" : "#f3f4f6")};
+    background-color: ${({ $disabled }) => ($disabled ? '#d1d5db' : '#f3f4f6')};
 
     font-weight: 600;
   }
 `;
 
-const Table = ({
-  headers,
-  rows,
-  footer,
-  disabled = false,
-  onClick,
-  ...props
-}: TableProps) => {
+const Table = ({ headers, rows, footer, disabled = false, onClick, ...props }: TableProps) => {
   return (
     <StyledTable
       {...props}

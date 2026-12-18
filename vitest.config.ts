@@ -1,7 +1,7 @@
-import path from "node:path";
-import { defineConfig } from "vitest/config";
-import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
-import { playwright } from "@vitest/browser-playwright";
+import path from 'node:path';
+import { defineConfig } from 'vitest/config';
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
   test: {
@@ -11,16 +11,16 @@ export default defineConfig({
         extends: true,
         plugins: [
           storybookTest({
-            configDir: path.join(import.meta.dirname, ".storybook"),
+            configDir: path.join(import.meta.dirname, '.storybook'),
           }),
         ],
         test: {
-          name: "storybook",
+          name: 'storybook',
           browser: {
             enabled: true,
             headless: true,
             provider: playwright({}),
-            instances: [{ browser: "chromium" }],
+            instances: [{ browser: 'chromium' }],
           },
         },
       },
@@ -29,14 +29,14 @@ export default defineConfig({
       {
         extends: true,
         test: {
-          name: "components",
-          include: ["src/**/*.tests.tsx"],
-          setupFiles: ["./src/test-setup.ts"],
+          name: 'components',
+          include: ['src/**/*.tests.tsx'],
+          setupFiles: ['./src/test-setup.ts'],
           browser: {
             enabled: true,
             headless: true,
             provider: playwright({}),
-            instances: [{ browser: "chromium" }],
+            instances: [{ browser: 'chromium' }],
           },
         },
       },

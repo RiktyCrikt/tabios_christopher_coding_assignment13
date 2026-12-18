@@ -1,0 +1,9 @@
+node_modules/
+dist/
+types/
+build/
+coverage/
+storybook-static/
+.vitest/
+package-lock.json
+*.tgz

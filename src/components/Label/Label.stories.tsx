@@ -1,23 +1,23 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import Label from "./Label";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import Label from './Label';
 
 const meta: Meta<typeof Label> = {
-  title: "Components/Label",
+  title: 'Components/Label',
   component: Label,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     text: {
-      control: "text",
+      control: 'text',
     },
     size: {
-      control: "select",
-      options: ["small", "medium", "large"],
+      control: 'select',
+      options: ['small', 'medium', 'large'],
     },
     required: {
-      control: "boolean",
+      control: 'boolean',
     },
     disabled: {
-      control: "boolean",
+      control: 'boolean',
     },
   },
 };
@@ -28,49 +28,49 @@ type Story = StoryObj<typeof Label>;
 
 export const Default: Story = {
   args: {
-    text: "Username",
+    text: 'Username',
   },
 };
 
 export const Disabled: Story = {
   args: {
-    text: "Disabled Label",
+    text: 'Disabled Label',
     disabled: true,
   },
 };
 
 export const Required: Story = {
   args: {
-    text: "Email Address",
+    text: 'Email Address',
     required: true,
   },
 };
 
 export const Small: Story = {
   args: {
-    text: "Small Label",
-    size: "small",
+    text: 'Small Label',
+    size: 'small',
   },
 };
 
 export const Medium: Story = {
   args: {
-    text: "Medium Label",
-    size: "medium",
+    text: 'Medium Label',
+    size: 'medium',
   },
 };
 
 export const Large: Story = {
   args: {
-    text: "Large Label",
-    size: "large",
+    text: 'Large Label',
+    size: 'large',
   },
 };
 
 export const WithInput: Story = {
   args: {
-    text: "Username",
-    htmlFor: "username",
+    text: 'Username',
+    htmlFor: 'username',
   },
   render: (args) => (
     <div>
@@ -82,18 +82,14 @@ export const WithInput: Story = {
 
 export const DisabledWithInput: Story = {
   args: {
-    text: "Username",
-    htmlFor: "disabled-username",
+    text: 'Username',
+    htmlFor: 'disabled-username',
     disabled: true,
   },
   render: (args) => (
     <div>
       <Label {...args} />
-      <input
-        id="disabled-username"
-        type="text"
-        placeholder="Enter your username"
-      />
+      <input id="disabled-username" type="text" placeholder="Enter your username" />
     </div>
   ),
 };

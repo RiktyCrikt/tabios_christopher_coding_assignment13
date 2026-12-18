@@ -8,15 +8,15 @@ import {
   HeroImage,
   Table,
   RadioButton,
-} from "react-component-library";
+} from 'react-component-library';
 function App() {
   return (
     <div
       style={{
-        padding: "30px",
-        fontFamily: "Arial",
-        display: "grid",
-        gap: "20px",
+        padding: '30px',
+        fontFamily: 'Arial',
+        display: 'grid',
+        gap: '20px',
       }}
     >
       <h1>My React Component Library</h1>
@@ -30,11 +30,7 @@ function App() {
 
       <h3>Selected Radio Button</h3>
 
-      <RadioButton
-        label="Selected Option"
-        name="selected-option"
-        defaultChecked
-      />
+      <RadioButton label="Selected Option" name="selected-option" defaultChecked />
 
       <h3>Disabled Radio Button</h3>
 
@@ -78,28 +74,28 @@ function App() {
       <h3>Default Table</h3>
 
       <Table
-        headers={["Product", "Quantity", "Price"]}
+        headers={['Product', 'Quantity', 'Price']}
         rows={[
-          ["Keyboard", 1, "$50"],
-          ["Mouse", 2, "$40"],
-          ["Monitor", 1, "$200"],
+          ['Keyboard', 1, '$50'],
+          ['Mouse', 2, '$40'],
+          ['Monitor', 1, '$200'],
         ]}
-        footer={["Total", 4, "$290"]}
-        onClick={() => alert("Table clicked!")}
+        footer={['Total', 4, '$290']}
+        onClick={() => alert('Table clicked!')}
       />
 
       <h3>Disabled Table</h3>
 
       <Table
-        headers={["Product", "Quantity", "Price"]}
+        headers={['Product', 'Quantity', 'Price']}
         rows={[
-          ["Keyboard", 1, "$50"],
-          ["Mouse", 2, "$40"],
-          ["Monitor", 1, "$200"],
+          ['Keyboard', 1, '$50'],
+          ['Mouse', 2, '$40'],
+          ['Monitor', 1, '$200'],
         ]}
-        footer={["Total", 4, "$290"]}
+        footer={['Total', 4, '$290']}
         disabled
-        onClick={() => alert("Table clicked!")}
+        onClick={() => alert('Table clicked!')}
       />
 
       <h2>Hero Image Component</h2>
@@ -110,7 +106,7 @@ function App() {
         src="https://picsum.photos/id/10/1200/400"
         title="Welcome to our website"
         height="300px"
-        onClick={() => alert("Hero clicked!")}
+        onClick={() => alert('Hero clicked!')}
       />
 
       <h3>Disabled Hero Image</h3>
@@ -120,7 +116,7 @@ function App() {
         title="Welcome to our website"
         height="300px"
         disabled
-        onClick={() => alert("Hero clicked!")}
+        onClick={() => alert('Hero clicked!')}
       />
 
       <h2>Image Component</h2>
@@ -132,7 +128,7 @@ function App() {
         alt="Landscape"
         width={300}
         height={200}
-        onClick={() => alert("Image clicked!")}
+        onClick={() => alert('Image clicked!')}
       />
 
       <h3>Disabled Image</h3>
@@ -143,7 +139,7 @@ function App() {
         width={300}
         height={200}
         disabled
-        onClick={() => alert("Image clicked!")}
+        onClick={() => alert('Image clicked!')}
       />
 
       <h2>Text Component</h2>
@@ -189,7 +185,7 @@ function App() {
       </Text>
 
       <Text>
-        This paragraph contains{" "}
+        This paragraph contains{' '}
         <Text as="span" weight="bold" color="#2563eb">
           highlighted text
         </Text>
@@ -244,9 +240,9 @@ function App() {
         label="Choose a fruit"
         placeholder="Select a fruit"
         options={[
-          { label: "Apple", value: "apple" },
-          { label: "Banana", value: "banana" },
-          { label: "Orange", value: "orange" },
+          { label: 'Apple', value: 'apple' },
+          { label: 'Banana', value: 'banana' },
+          { label: 'Orange', value: 'orange' },
         ]}
         onChange={(event) => console.log(event.target.value)}
       />
@@ -257,9 +253,9 @@ function App() {
         label="Choose a fruit"
         placeholder="Dropdown disabled"
         options={[
-          { label: "Apple", value: "apple" },
-          { label: "Banana", value: "banana" },
-          { label: "Orange", value: "orange" },
+          { label: 'Apple', value: 'apple' },
+          { label: 'Banana', value: 'banana' },
+          { label: 'Orange', value: 'orange' },
         ]}
         disabled
       />
@@ -271,10 +267,7 @@ function App() {
 
       <Card heading="My Profile">
         <p>Name: Christopher</p>
-        <Button
-          label="View Profile"
-          onClick={() => alert("Profile clicked!")}
-        />
+        <Button label="View Profile" onClick={() => alert('Profile clicked!')} />
       </Card>
 
       <Card heading="Disabled Card" disabled>

@@ -1,18 +1,17 @@
-import styled from "styled-components";
-import type { ImageProps } from "./Image.types";
+import styled from 'styled-components';
+import type { ImageProps } from './Image.types';
 
 const StyledImage = styled.img<{ $disabled: boolean }>`
   max-width: 100%;
   object-fit: cover;
 
-  background-color: ${({ $disabled }) =>
-    $disabled ? "#e5e7eb" : "transparent"};
+  background-color: ${({ $disabled }) => ($disabled ? '#e5e7eb' : 'transparent')};
 
-  filter: ${({ $disabled }) => ($disabled ? "grayscale(100%)" : "none")};
+  filter: ${({ $disabled }) => ($disabled ? 'grayscale(100%)' : 'none')};
 
   opacity: ${({ $disabled }) => ($disabled ? 0.5 : 1)};
 
-  cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "inherit")};
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'inherit')};
 `;
 
 const Image = ({ disabled = false, onClick, ...props }: ImageProps) => {

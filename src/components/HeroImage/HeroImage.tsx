@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import type { HeroImageProps } from "./HeroImage.types";
+import styled from 'styled-components';
+import type { HeroImageProps } from './HeroImage.types';
 
 const StyledHero = styled.div<{
   $height: string;
@@ -14,9 +14,9 @@ const StyledHero = styled.div<{
   align-items: center;
   justify-content: center;
 
-  background-color: ${({ $disabled }) => ($disabled ? "#e5e7eb" : "#111827")};
+  background-color: ${({ $disabled }) => ($disabled ? '#e5e7eb' : '#111827')};
 
-  cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "inherit")};
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'inherit')};
 `;
 
 const BackgroundImage = styled.img<{ $disabled: boolean }>`
@@ -25,8 +25,7 @@ const BackgroundImage = styled.img<{ $disabled: boolean }>`
   height: 100%;
   object-fit: cover;
 
-  filter: ${({ $disabled }) =>
-    $disabled ? "grayscale(100%)" : "brightness(60%)"};
+  filter: ${({ $disabled }) => ($disabled ? 'grayscale(100%)' : 'brightness(60%)')};
 
   opacity: ${({ $disabled }) => ($disabled ? 0.4 : 1)};
 
@@ -39,13 +38,13 @@ const HeroTitle = styled.h1<{ $disabled: boolean }>`
   padding: 16px;
   text-align: center;
 
-  color: ${({ $disabled }) => ($disabled ? "#4b5563" : "#ffffff")};
+  color: ${({ $disabled }) => ($disabled ? '#4b5563' : '#ffffff')};
 `;
 
 const HeroImage = ({
   src,
   title,
-  height = "300px",
+  height = '300px',
   disabled = false,
   onClick,
   ...props
@@ -67,12 +66,7 @@ const HeroImage = ({
         onClick?.(event);
       }}
     >
-      <BackgroundImage
-        src={src}
-        alt=""
-        $disabled={disabled}
-        draggable={false}
-      />
+      <BackgroundImage src={src} alt="" $disabled={disabled} draggable={false} />
 
       {title && <HeroTitle $disabled={disabled}>{title}</HeroTitle>}
     </StyledHero>

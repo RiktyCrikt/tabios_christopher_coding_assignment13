@@ -1,21 +1,21 @@
-import resolve from "@rollup/plugin-node-resolve";
-import commonjs from "@rollup/plugin-commonjs";
-import typescript from "@rollup/plugin-typescript";
-import dts from "rollup-plugin-dts";
-const external = ["react", "react-dom", "styled-components"];
+import resolve from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import typescript from '@rollup/plugin-typescript';
+import dts from 'rollup-plugin-dts';
+const external = ['react', 'react-dom', 'styled-components'];
 
 export default [
   {
-    input: "src/index.ts",
+    input: 'src/index.ts',
     output: [
       {
-        file: "dist/index.js",
-        format: "es",
+        file: 'dist/index.js',
+        format: 'es',
         // sourcemap: true,
       },
       {
-        file: "dist/index.cjs",
-        format: "cjs",
+        file: 'dist/index.cjs',
+        format: 'cjs',
         // sourcemap: true,
       },
     ],
@@ -24,18 +24,16 @@ export default [
       resolve(),
       commonjs(),
       typescript({
-        tsconfig: "./tsconfig.rollup.json",
-        typescript: await import("typescript").then(
-          (module) => module.default ?? module,
-        ),
+        tsconfig: './tsconfig.rollup.json',
+        typescript: await import('typescript').then((module) => module.default ?? module),
       }),
     ],
   },
   {
-    input: "types/index.d.ts",
+    input: 'types/index.d.ts',
     output: {
-      file: "dist/index.d.ts",
-      format: "es",
+      file: 'dist/index.d.ts',
+      format: 'es',
     },
     plugins: [dts()],
   },
